@@ -1,0 +1,4 @@
+p*.png
+s*.png
+src/
+__pycache__/

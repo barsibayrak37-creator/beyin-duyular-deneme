@@ -1,0 +1,71 @@
+<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Beyin ve Duyular – Deneme Sınavı</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#f3f4f6;color:#1f2937;line-height:1.45}
+header{position:sticky;top:0;z-index:5;background:#1e3a5f;color:#fff;padding:10px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;box-shadow:0 2px 6px #0003}
+header h1{font-size:17px;margin:0}#timer{font-variant-numeric:tabular-nums;font-weight:700;font-size:17px;background:#0003;padding:3px 10px;border-radius:6px}
+#prog{font-size:14px}button{cursor:pointer;border:0;border-radius:6px;padding:8px 14px;font-size:14px;font-weight:600}
+.primary{background:#f59e0b;color:#111}.sec{background:#e5e7eb;color:#111}.danger{background:#fee2e2;color:#991b1b}
+.wrap{display:flex;gap:16px;max-width:1200px;margin:16px auto;padding:0 12px}
+main{flex:1;min-width:0}aside{width:260px;flex-shrink:0}
+.panel{position:sticky;top:70px;background:#fff;border-radius:10px;padding:12px;box-shadow:0 1px 3px #0002;max-height:calc(100vh - 90px);overflow:auto}
+.grid{display:grid;grid-template-columns:repeat(8,1fr);gap:4px}.grid a{display:block;text-align:center;font-size:12px;padding:4px 0;border-radius:4px;background:#e5e7eb;color:#111;text-decoration:none}
+.grid a.ans{background:#3b82f6;color:#fff}.grid a.ok{background:#16a34a;color:#fff}.grid a.no{background:#dc2626;color:#fff}.grid a.emp{background:#9ca3af;color:#fff}.grid a.flag{outline:2px solid #f59e0b}
+.dept{margin:22px 0 8px;padding:6px 10px;background:#1e3a5f;color:#fff;border-radius:6px;font-weight:700}
+.q{background:#fff;border-radius:10px;padding:14px 16px;margin-bottom:12px;box-shadow:0 1px 3px #0002;scroll-margin-top:80px}
+.qh{display:flex;justify-content:space-between;gap:8px}.qn{font-weight:700;margin-right:4px}.flagb{background:none;font-size:12px;color:#92400e;padding:2px 6px;border:1px solid #f59e0b}
+.flagb.on{background:#fde68a}
+.opts{margin-top:8px}.opt{display:flex;gap:8px;align-items:flex-start;padding:7px 10px;border:1px solid #e5e7eb;border-radius:7px;margin-top:5px;cursor:pointer}
+.opt:hover{background:#f9fafb}.opt input{margin-top:3px}.opt.sel{border-color:#3b82f6;background:#eff6ff}
+.opt.right{border-color:#16a34a;background:#dcfce7}.opt.wrong{border-color:#dc2626;background:#fee2e2}
+.ex{display:none;margin-top:10px;padding:10px;background:#f8fafc;border-left:4px solid #1e3a5f;border-radius:4px;font-size:14px}.ex .src{color:#555;font-style:italic;font-size:13px;margin-top:4px}
+.done .ex{display:block}.tag{font-size:12px;color:#6b7280}
+#result{display:none;background:#fff;border-radius:10px;padding:16px;margin-bottom:16px;box-shadow:0 1px 3px #0002}
+table{border-collapse:collapse;width:100%;font-size:14px}td,th{border:1px solid #e5e7eb;padding:5px 8px;text-align:center}th{background:#f3f4f6}td:first-child{text-align:left}
+.big{font-size:28px;font-weight:800;color:#1e3a5f}.filters{margin-top:10px;display:flex;gap:6px;flex-wrap:wrap}
+.hide{display:none}.legend{font-size:12px;color:#555;margin:8px 0}
+@media(max-width:820px){aside{display:none}.wrap{display:block}}
+</style></head><body>
+<header><h1>Beyin ve Duyular Blok Sonu – Deneme Sınavı</h1>
+<span id="prog"></span><span id="timer">130:00</span>
+<span><button class="primary" id="finish">Sınavı Bitir</button> <button class="danger" id="reset">Sıfırla</button></span></header>
+<div class="wrap"><main>
+<div id="result"></div>
+<div id="qs"></div></main>
+<aside><div class="panel"><b>Soru Haritası</b><div class="legend">Mavi: cevaplandı · Turuncu çerçeve: işaretli<br>Bitirince: yeşil doğru, kırmızı yanlış, gri boş</div><div class="grid" id="grid"></div></div></aside></div>
+<script>
+const D=__DATA__;const L="ABCDE";const KEY="bd_deneme_v1";
+let st=JSON.parse(localStorage.getItem(KEY)||"null")||{ans:{},flag:{},left:130*60,done:false};
+const save=()=>localStorage.setItem(KEY,JSON.stringify(st));
+const qs=document.getElementById("qs"),grid=document.getElementById("grid");let cur="";
+D.forEach(q=>{if(q.d!==cur){cur=q.d;const h=document.createElement("div");h.className="dept";h.textContent=cur;qs.appendChild(h);}
+ const el=document.createElement("div");el.className="q";el.id="q"+q.n;el.dataset.n=q.n;
+ el.innerHTML=`<div class="qh"><div><span class="qn">${q.n}.</span>${q.s}</div><button class="flagb" data-f="${q.n}">İşaretle</button></div>
+ <div class="opts">${q.o.map((t,i)=>`<label class="opt" data-i="${i}"><input type="radio" name="r${q.n}" value="${i}"><span><b>${L[i]})</b> ${t}</span></label>`).join("")}</div>
+ <div class="ex"><b>Doğru cevap: ${L[q.a]}</b> <span class="tag">(${q.d} – ${q.t})</span><br>${q.e}<div class="src">Kaynak: ${q.r}</div></div>`;
+ qs.appendChild(el);const a=document.createElement("a");a.href="#q"+q.n;a.textContent=q.n;a.id="g"+q.n;grid.appendChild(a);});
+function paint(){let c=0;D.forEach(q=>{const el=document.getElementById("q"+q.n),g=document.getElementById("g"+q.n),v=st.ans[q.n];
+ el.querySelectorAll(".opt").forEach(o=>{const i=+o.dataset.i;o.classList.toggle("sel",v===i);o.querySelector("input").checked=v===i;o.querySelector("input").disabled=st.done;
+  o.classList.toggle("right",st.done&&i===q.a);o.classList.toggle("wrong",st.done&&v===i&&i!==q.a);});
+ el.querySelector(".flagb").classList.toggle("on",!!st.flag[q.n]);g.className="";if(st.flag[q.n])g.classList.add("flag");
+ if(v!==undefined)c++;if(st.done)g.classList.add(v===undefined?"emp":v===q.a?"ok":"no");else if(v!==undefined)g.classList.add("ans");});
+ document.getElementById("prog").textContent=`Cevaplanan: ${c}/100`;document.body.classList.toggle("done",st.done);qs.classList.toggle("done",st.done);
+ document.getElementById("finish").style.display=st.done?"none":"";if(st.done)showResult();}
+qs.addEventListener("change",e=>{if(e.target.type==="radio"&&!st.done){st.ans[e.target.name.slice(1)]=+e.target.value;save();paint();}});
+qs.addEventListener("click",e=>{const f=e.target.dataset.f;if(f){st.flag[f]=!st.flag[f];save();paint();}
+ const o=e.target.closest(".opt");if(o&&!st.done){const n=o.closest(".q").dataset.n,i=+o.dataset.i;if(st.ans[n]===i&&e.target.tagName!=="INPUT"){e.preventDefault();delete st.ans[n];save();paint();}}});
+function fmt(s){return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")}
+const T=setInterval(()=>{if(st.done)return;st.left=Math.max(0,st.left-1);document.getElementById("timer").textContent=fmt(st.left);if(st.left%5===0)save();if(st.left===0){alert("Süre doldu!");finish();}},1000);
+document.getElementById("timer").textContent=fmt(st.left);
+function finish(){st.done=true;save();paint();window.scrollTo(0,0);}
+document.getElementById("finish").onclick=()=>{const c=Object.keys(st.ans).length;if(confirm(`${c}/100 soru cevaplandı. Sınavı bitirmek istiyor musunuz?`))finish();};
+document.getElementById("reset").onclick=()=>{if(confirm("Tüm cevaplar silinecek ve süre sıfırlanacak. Emin misiniz?")){localStorage.removeItem(KEY);location.reload();}};
+function showResult(){const by={};let t=[0,0,0];D.forEach(q=>{by[q.d]=by[q.d]||[0,0,0,0];const v=st.ans[q.n];const k=v===undefined?2:v===q.a?0:1;by[q.d][k]++;by[q.d][3]++;t[k]++;});
+ const used=130*60-st.left;let rows=Object.entries(by).map(([d,x])=>`<tr><td>${d}</td><td>${x[3]}</td><td>${x[0]}</td><td>${x[1]}</td><td>${x[2]}</td><td>%${Math.round(100*x[0]/x[3])}</td></tr>`).join("");
+ const r=document.getElementById("result");r.style.display="block";
+ r.innerHTML=`<div class="big">${t[0]} / 100 doğru</div><div>Yanlış: ${t[1]} · Boş: ${t[2]} · Net (4 yanlış 1 doğruyu götürür): ${(t[0]-t[1]/4).toFixed(2)} · Kullanılan süre: ${fmt(used)}</div>
+ <table style="margin-top:10px"><tr><th>Anabilim Dalı</th><th>Soru</th><th>Doğru</th><th>Yanlış</th><th>Boş</th><th>Başarı</th></tr>${rows}</table>
+ <div class="filters"><button class="sec" data-v="all">Tümünü göster</button><button class="sec" data-v="no">Yalnız yanlışlar</button><button class="sec" data-v="emp">Yalnız boşlar</button><button class="sec" data-v="fl">İşaretlediklerim</button></div>`;
+ r.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{const v=b.dataset.v;D.forEach(q=>{const a=st.ans[q.n];let s=v==="all"||(v==="no"&&a!==undefined&&a!==q.a)||(v==="emp"&&a===undefined)||(v==="fl"&&st.flag[q.n]);document.getElementById("q"+q.n).classList.toggle("hide",!s);});document.querySelectorAll(".dept").forEach(h=>h.classList.toggle("hide",v!=="all"));});}
+paint();
+</script></body></html>
