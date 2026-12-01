@@ -34,9 +34,9 @@ q(A,"Cerebellum anatomi","Lobus flocculonodularis'i lobus cerebelli posterior'da
 q(A,"Telencephalon – komissural lifler","Aşağıdakilerden hangisi/hangileri corpus callosum'un bölümlerindendir?<br>I. Genu<br>II. Truncus<br>III. Splenium<br>IV. Crus",
  "Yalnız I, II ve III",["Yalnız I ve III","Yalnız II ve IV","I, II, III ve IV","Yalnız IV"],
  "Corpus callosum önden arkaya rostrum, genu, truncus ve splenium'dan oluşur. Crus ise fornix'e (crus fornicis) ait bir bölümdür.",GRAY+"; "+SOB)
-q(A,"Görme yolları","Büyüyen bir hipofiz adenomunun chiasma opticum'un orta kısmına bası yapması en olası hangi görme alanı defektine yol açar?",
- "Bitemporal hemianopsi",["Sağ homonim hemianopsi","Tek taraflı tam körlük","Binazal hemianopsi","Makula korunmalı homonim hemianopsi"],
- "Chiasma opticum'da her iki retinanın nazal yarısından gelen (temporal görme alanlarını taşıyan) lifler çaprazlaşır. Orta hat basısı bu lifleri etkileyerek bitemporal hemianopsiye neden olur.",SNELL+" – Görme yolu; "+GRAY)
+q(A,"Görme ve işitme yolları","Aşağıdakilerden hangisi işitme yolunun bir parçası değildir?",
+ "Corpus geniculatum laterale",["Lemniscus lateralis","Colliculus inferior","Corpus trapezoideum","Corpus geniculatum mediale"],
+ "İşitme yolu: ganglion spirale → nuclei cochleares → corpus trapezoideum / nucleus olivaris superior → lemniscus lateralis → colliculus inferior → corpus geniculatum mediale → radiatio acustica → gyrus temporalis transversus. Corpus geniculatum laterale görme yolunun talamik çekirdeğidir.",SNELL+" – İşitme yolu; "+GRAY)
 q(A,"Kraniyal sinirler","Yutma güçlüğü, ses kısıklığı ve 'aaa' dedirtildiğinde uvulanın sağlam tarafa deviye olduğu bir hastada hangi sinir büyük olasılıkla etkilenmiştir?",
  "N. vagus",["N. glossopharyngeus","N. hypoglossus","N. accessorius (radix spinalis)","N. facialis"],
  "N. vagus, nucleus ambiguus'tan aldığı lifler ile damak, farinks ve larinks kaslarını innerve eder. Tek taraflı lezyonda yumuşak damak felçli tarafta düşük kalır ve uvula sağlam tarafa çekilir; disfaji ve disfoni eşlik eder.",SNELL+" – Kraniyal sinirler; "+GRAYH)
@@ -121,9 +121,9 @@ q(A,"MSS arteriyel kanlanması","Aşağıdaki arterlerden hangisi circulus arter
 q(A,"Beyin sapı","Aşağıdakilerden hangisi mesencephalon'un ön (ventral) yüzünde yer alır?",
  "Fossa interpeduncularis",["Colliculus superior","Sulcus basilaris","Oliva","Tuberculum gracile"],
  "Mesencephalon'un ventral yüzünde iki crus cerebri ve aralarında n. oculomotorius'un çıktığı fossa interpeduncularis bulunur. Colliculi dorsal yüzde, sulcus basilaris pons'ta, oliva ve tuberculum gracile medulla oblongata'dadır.",GRAY+"; "+SOB)
-q(A,"Serebral korteks","Talamustan gelen spesifik duyusal afferentlerin başlıca sonlandığı ve primer duyusal kortekslerde (area 3,1,2 ve 17) özellikle gelişmiş olan kortikal tabaka hangisidir?",
- "Lamina granularis interna (Lamina IV)",["Lamina molecularis (Lamina I)","Lamina pyramidalis externa (Lamina III)","Lamina pyramidalis interna (Lamina V)","Lamina multiformis (Lamina VI)"],
- "Spesifik talamokortikal lifler esas olarak lamina IV'te sonlanır; bu nedenle duyusal (granüler) kortekste lamina IV kalındır. Betz hücrelerinin bulunduğu lamina V ise motor kortekste belirgindir.",GRAY+" – Serebral korteks; "+JUNQ+" – Sinir dokusu")
+q(A,"Serebral korteks","Gyrus precentralis'teki dev piramidal (Betz) hücreleri serebral korteksin hangi tabakasında bulunur?",
+ "Lamina pyramidalis interna (Lamina V)",["Lamina molecularis (Lamina I)","Lamina granularis externa (Lamina II)","Lamina granularis interna (Lamina IV)","Lamina multiformis (Lamina VI)"],
+ "Betz hücreleri primer motor korteksin (area 4) lamina V'inde yer alır ve aksonları tractus corticospinalis'e katılır. Lamina IV ise talamustan gelen duyusal lifleri alan ve duyusal kortekste belirgin olan tabakadır.",GRAY+" – Serebral korteks; "+JUNQ+" – Sinir dokusu")
 q(A,"Göz anatomi","Discus nervi optici'nin görme alanında 'kör nokta' oluşturmasının nedeni aşağıdakilerden hangisidir?",
  "Fotoreseptör hücre içermemesi",["Yalnızca koni hücreleri içermesi","Ganglion hücrelerinin kenara itilmesi","Retinanın en kalın bölgesi olması","A. centralis retinae'den kanlanmaması"],
  "Discus nervi optici, ganglion hücre aksonlarının göz küresini terk ettiği yerdir ve fotoreseptör içermez. Yalnızca koni içeren ve ganglion hücrelerinin kenara itildiği bölge fovea centralis'tir.",GRAYH+" – Göz; "+GUY+" – Retina")
@@ -206,40 +206,39 @@ q(F,"Göz hareketleri – vestibülookuler refleks","Baş sağa döndüğünde g
  "Vestibülookuler refleks yarım daire kanallarından gelen sinyallerin vestibüler çekirdekler üzerinden fasciculus longitudinalis medialis ile III, IV ve VI. kraniyal sinir çekirdeklerine iletilmesiyle gerçekleşir.",GUY+" – Vestibüler duyular; "+SNELL)
 
 B="Tıbbi Biyokimya"
-q(B,"Monoaminerjik sistem","Serotonin sentezinde hız kısıtlayıcı enzim aşağıdakilerden hangisidir?",
- "Triptofan hidroksilaz",["Aromatik L-aminoasit dekarboksilaz","Monoamin oksidaz A","Tirozin hidroksilaz","Dopamin β-hidroksilaz"],
- "Serotonin, triptofandan tetrahidrobiyopterine (BH₄) bağımlı triptofan hidroksilaz ile 5-hidroksitriptofan, ardından aromatik L-aminoasit dekarboksilaz (PLP bağımlı) ile serotonine dönüşerek sentezlenir. Hız kısıtlayıcı basamak ilk basamaktır.",HARP+" – Aminoasitlerden özel ürünler")
-q(B,"Monoaminerjik sistem","Noradrenalinden adrenalin oluşumunu katalizleyen feniletanolamin N-metiltransferaz (PNMT) enziminin metil grubu vericisi aşağıdakilerden hangisidir?",
- "S-adenozilmetiyonin (SAM)",["Tetrahidrofolat","Metilkobalamin","Betain","Kolin"],
- "PNMT, SAM'den aldığı metil grubunu noradrenaline aktararak adrenalin oluşturur. Bu enzim esas olarak adrenal medullada bulunur ve kortizol ile indüklenir.",HARP+" – Katekolamin sentezi")
-q(B,"Monoaminerjik sistem","Katekolamin sentezinin hız kısıtlayıcı basamağını katalizleyen enzimin kofaktörü aşağıdakilerden hangisidir?",
- "Tetrahidrobiyopterin (BH₄)",["Piridoksal fosfat","Askorbik asit","Bakır (Cu²⁺)","S-adenozilmetiyonin"],
- "Hız kısıtlayıcı basamak tirozinin DOPA'ya dönüşümüdür; tirozin hidroksilaz BH₄, Fe²⁺ ve O₂ gerektirir. DOPA dekarboksilaz PLP, dopamin β-hidroksilaz askorbat ve Cu²⁺, PNMT ise SAM kullanır.",HARP+" – Katekolamin sentezi")
-q(B,"Nörotransmitter metabolizması","Ağır piridoksin (B₆) eksikliği olan bir bebekte konvülsiyon gelişmesinin en olası biyokimyasal nedeni aşağıdakilerden hangisidir?",
- "Glutamat dekarboksilaz aktivitesinin azalmasına bağlı GABA sentezinin azalması",["Tirozin hidroksilaz aktivitesinin artması","Asetilkolinesteraz aktivitesinin azalması","Glutamin sentetaz aktivitesinin artması","Monoamin oksidaz aktivitesinin artması"],
- "GABA, glutamattan PLP'ye bağımlı glutamat dekarboksilaz (GAD) ile sentezlenir. B₆ eksikliğinde inhibitör nörotransmitter GABA azalır ve konvülsiyon eşiği düşer.",HARP+" – Aminoasit metabolizması; Lippincott – Vitaminler")
-q(B,"Serebral aminoasit metabolizması","Hiperamonyemide beyinde amonyağın detoksifikasyonu başlıca hangi reaksiyonla gerçekleşir?",
- "Astrositlerde glutamin sentetaz ile glutamatın glutamine dönüşümü",["Nöronlarda üre döngüsü ile üre oluşumu","Oligodendrositlerde karbamoil fosfat sentetaz I aktivitesi","Mikroglialarda arginaz aktivitesi","Nöronlarda glutaminaz ile glutamin yıkımı"],
- "Beyinde tam bir üre döngüsü yoktur; amonyak astrositlerde glutamin sentetaz ile glutamata eklenerek glutamin oluşturulur. Bu sırada α-ketoglutarat ve glutamat havuzunun tükenmesi ve astrosit şişmesi hepatik ensefalopatide rol oynar.",HARP+" – Aminoasit katabolizması ve amonyak")
-q(B,"Serebral metabolizma","Uzun süreli açlıkta beynin keton cisimlerini enerji kaynağı olarak kullanmasını sağlayan ve karaciğerde bulunmayan enzim aşağıdakilerden hangisidir?",
- "Süksinil-KoA:asetoasetat KoA transferaz (tioforaz)",["HMG-KoA sentaz","HMG-KoA liyaz","Karnitin palmitoiltransferaz I","Asetil-KoA karboksilaz"],
- "Asetoasetatın asetoasetil-KoA'ya aktivasyonu tioforaz ile yapılır; bu enzim karaciğerde bulunmadığı için karaciğer keton cisimlerini sentezler ama kullanamaz. HMG-KoA sentaz ve liyaz ketogenez enzimleridir.",HARP+" – Yağ asitlerinin oksidasyonu: ketogenez")
-q(B,"Görme biyokimyası","Rodopsin molekülünde ışığı absorbe eden ve fotonla izomerize olan kromofor aşağıdakilerden hangisidir?",
- "11-cis retinal",["All-trans retinol","Retinoik asit","β-karoten","11-cis retinol"],
- "Rodopsin, opsin proteini ve ona bağlı 11-cis retinalden oluşur. Foton absorbsiyonu 11-cis retinali all-trans retinale izomerize eder ve metarodopsin II oluşur; transdusin aktive olur.",HARP+" – Yağda çözünen vitaminler: A vitamini; "+GUY)
-q(B,"Serebral lipit metabolizması","Tay-Sachs hastalığında nöronlarda biriken lipit ve eksik olan enzim hangi seçenekte doğru verilmiştir?",
- "GM2 gangliozid – heksozaminidaz A",["Glukoserebrozid – β-glukoserebrozidaz","Sfingomiyelin – sfingomiyelinaz","Galaktoserebrozid – galaktoserebrozidaz","Sülfatid – arilsülfataz A"],
- "Tay-Sachs hastalığı lizozomal heksozaminidaz A eksikliğine bağlı GM2 gangliozid birikimidir. Gaucher (glukoserebrozidaz), Niemann-Pick (sfingomiyelinaz), Krabbe (galaktoserebrozidaz) ve metakromatik lökodistrofi (arilsülfataz A) diğer sfingolipidozlardır.",HARP+" – Sfingolipitler ve sfingolipidozlar")
-q(B,"Serebral lipit metabolizması – peroksizom","X'e bağlı adrenolökodistrofide temel biyokimyasal bozukluk aşağıdakilerden hangisidir?",
- "Çok uzun zincirli yağ asitlerinin (VLCFA) peroksizoma taşınmasının bozulması",["Mitokondriyal karnitin taşıyıcısının eksikliği","Kısa zincirli yağ asitlerinin β-oksidasyonunun artması","Kolesterol sentezinin artması","Lizozomal sfingomiyelinaz eksikliği"],
- "X-ALD'de peroksizomal membran taşıyıcısı ABCD1 (ALDP) bozuktur; VLCFA'lar (≥C22) peroksizoma alınıp kısaltılamaz, beyin ak maddesinde ve adrenal kortekste birikir.",HARP+" – Yağ asitlerinin oksidasyonu: peroksizomlar")
-q(B,"Serebral glukoz metabolizması","Kan-beyin bariyeri endotel hücrelerinde glukozun taşınmasını sağlayan başlıca taşıyıcı aşağıdakilerden hangisidir?",
- "GLUT1",["GLUT2","GLUT4","GLUT5","SGLT1"],
- "Glukoz kan-beyin bariyerini endotel hücrelerindeki (ve astrositlerdeki) GLUT1 ile, nöronlara ise başlıca GLUT3 ile geçer. GLUT4 insüline duyarlıdır (kas, yağ), GLUT2 karaciğer ve pankreas β hücresinde, GLUT5 fruktoz taşıyıcısıdır.",HARP+" – Karbonhidrat metabolizması ve membran taşıyıcıları")
-q(B,"Kan-beyin bariyeri – aminoasit taşınması","Tedavi edilmemiş fenilketonüride beyinde serotonin ve dopamin sentezinin azalmasının başlıca nedeni aşağıdakilerden hangisidir?",
- "Yüksek fenilalaninin büyük nötral aminoasit taşıyıcısında (LAT1) triptofan ve tirozinle yarışması",["Fenilalaninin kan-beyin bariyerinden hiç geçememesi","Glutamat dekarboksilazın inhibisyonu","Monoamin oksidaz aktivitesinin azalması","Aromatik L-aminoasit dekarboksilaz geninin mutasyonu"],
- "Fenilalanin, tirozin ve triptofan kan-beyin bariyerini aynı L-tipi büyük nötral aminoasit taşıyıcısı (LAT1) ile geçer. Fenilalaninin çok yüksek olması diğerlerinin beyne alınmasını azaltır ve monoamin sentezi düşer.",HARP+" – Aminoasit metabolizması bozuklukları")
-
+q(B,"Monoaminerjik sistem","Serotonin aşağıdaki aminoasitlerden hangisinden sentezlenir?",
+ "Triptofan",["Tirozin","Histidin","Glutamat","Glisin"],
+ "Serotonin (5-hidroksitriptamin), triptofanın hidroksilasyonu (triptofan hidroksilaz) ve ardından dekarboksilasyonu ile sentezlenir. Katekolaminler tirozinden, histamin histidinden, GABA glutamattan sentezlenir.",HARP+" – Aminoasitlerden özel ürünler")
+q(B,"Monoaminerjik sistem","Dopaminden noradrenalin oluşumunu sağlayan dopamin β-hidroksilaz enzimi aşağıdaki vitaminlerden hangisine ihtiyaç duyar?",
+ "C vitamini (askorbik asit)",["B1 vitamini (tiamin)","B12 vitamini (kobalamin)","A vitamini (retinol)","K vitamini"],
+ "Dopamin β-hidroksilaz bakır (Cu²⁺) içeren bir enzimdir ve elektron vericisi olarak askorbik asit kullanır. Reaksiyon sinaptik veziküllerin içinde gerçekleşir.",HARP+" – Katekolamin sentezi")
+q(B,"Nörotransmitter metabolizması","İnhibitör nörotransmitter GABA aşağıdaki moleküllerden hangisinden sentezlenir?",
+ "Glutamat",["Glisin","Serin","Triptofan","Asetil-KoA"],
+ "GABA, glutamatın glutamat dekarboksilaz (koenzimi B6 vitamini – piridoksal fosfat) ile dekarboksilasyonu sonucu oluşur. Yani beynin başlıca uyarıcı nörotransmitterinden başlıca inhibitör nörotransmitteri sentezlenir.",HARP+" – Aminoasit metabolizması")
+q(B,"Serebral glukoz metabolizması","Nöronların glukozu hücre içine almasını sağlayan başlıca glukoz taşıyıcısı aşağıdakilerden hangisidir?",
+ "GLUT3",["GLUT2","GLUT4","GLUT5","SGLT2"],
+ "Glukoz kan-beyin bariyerini GLUT1 ile geçer, nöronlara ise başlıca GLUT3 ile alınır. GLUT4 insüline duyarlıdır (kas, yağ), GLUT2 karaciğer ve pankreasta, GLUT5 fruktoz taşıyıcısıdır, SGLT2 böbrektedir.",HARP+" – Karbonhidrat metabolizması")
+q(B,"Serebral metabolizma","Normal beslenme koşullarında beynin başlıca enerji kaynağı aşağıdakilerden hangisidir?",
+ "Glukoz",["Yağ asitleri","Keton cisimleri","Aminoasitler","Glikojen"],
+ "Beyin normal koşullarda enerjisinin hemen tamamını kandan aldığı glukozun oksidasyonundan sağlar. Yağ asitleri beyinde enerji amacıyla çok az kullanılır; keton cisimleri ancak uzun süreli açlıkta önemli hale gelir; beyindeki glikojen deposu çok azdır.",HARP+" – Metabolizmanın entegrasyonu; "+GUY+" – Beyin metabolizması")
+q(B,"Serebral metabolizma","Uzun süreli açlıkta beynin glukoz dışında enerji kaynağı olarak kullandığı molekül aşağıdakilerden hangisidir?",
+ "β-hidroksibütirat (keton cisimleri)",["Palmitik asit","Gliserol","Laktoz","Kolesterol"],
+ "Açlık uzadıkça karaciğerde keton cisimleri (asetoasetat, β-hidroksibütirat) üretilir. Bu moleküller monokarboksilat taşıyıcılarla beyne girer ve glukoz ihtiyacını belirgin şekilde azaltır. Beyin keton cisimlerini kendisi sentezleyemez.",HARP+" – Ketogenez; Lippincott – Açlık metabolizması")
+q(B,"Serebral metabolizma","Serebral hipokside beyin dokusunda aşağıdakilerden hangisi artar?",
+ "Laktat",["ATP","Fosfokreatin","Oksijen tüketimi","Oksidatif fosforilasyon hızı"],
+ "Oksijen yetersizliğinde piruvat mitokondride oksitlenemez ve laktat dehidrogenaz ile laktata indirgenir; NAD⁺ yenilenerek anaerobik glikoliz sürer. Sonuçta laktat ve NADH artar, ATP ve fosfokreatin azalır.",HARP+" – Glikoliz; "+GUY+" – Beyin metabolizması")
+q(B,"Serebral glikojen metabolizması","Beyinde glikojen başlıca hangi hücrelerde depolanır?",
+ "Astrositler",["Nöronlar","Oligodendrositler","Mikroglialar","Ependim hücreleri"],
+ "Beyindeki az miktardaki glikojen esas olarak astrositlerde depolanır. Gerektiğinde astrositler glikojeni yıkarak laktat üretir ve bu laktat nöronlara enerji kaynağı olarak aktarılır (astrosit-nöron laktat mekiği).",HARP+" – Glikojen metabolizması")
+q(B,"Görme biyokimyası","Görme siklusunda ışığı absorbe eden ve rodopsin yapısında bulunan A vitamini formu aşağıdakilerden hangisidir?",
+ "11-cis retinal",["Retinoik asit","β-karoten","All-trans retinol","Retinil palmitat"],
+ "Rodopsin, opsin proteini ve 11-cis retinalden oluşur. Işık 11-cis retinali all-trans retinale çevirir ve görme sinyali başlar. A vitamini eksikliğinde rodopsin yenilenemez ve gece körlüğü gelişir.",HARP+" – Yağda çözünen vitaminler: A vitamini")
+q(B,"Serebral metabolizma","Beyinde NADPH'nin başlıca kaynağı olan metabolik yol aşağıdakilerden hangisidir?",
+ "Pentoz fosfat yolu",["Glikoliz","Sitrik asit döngüsü","Glukoneogenez","β-oksidasyon"],
+ "Pentoz fosfat yolunun oksidatif fazında glukoz-6-fosfat dehidrogenaz ile NADPH üretilir. Beyinde NADPH, glutatyonu indirgenmiş hale getirerek oksidatif strese karşı koruma ve lipit sentezi için kullanılır.",HARP+" – Pentoz fosfat yolu")
+q(B,"Nörotransmitter metabolizması","Aşağıdaki nörotransmitter – öncül eşleştirmelerinden hangisi yanlıştır?",
+ "Asetilkolin – Glisin",["Dopamin – Tirozin","Serotonin – Triptofan","GABA – Glutamat","Histamin – Histidin"],
+ "Asetilkolin, kolin ve asetil-KoA'dan kolin asetiltransferaz enzimi ile sentezlenir. Diğer eşleştirmeler doğrudur.",HARP+" – Aminoasitlerden özel ürünler; Lippincott")
 H="Histoloji ve Embriyoloji"
 q(H,"Periferik sinir histolojisi","Periferik sinirlerde kan-sinir bariyerinin oluşmasından esas olarak sorumlu yapı aşağıdakilerden hangisidir?",
  "Perinöryum hücreleri arasındaki sıkı bağlantılar",["Epinöryumdaki fibroblastlar","Endonöryumdaki retiküler lifler","Schwann hücrelerinin bazal laminası","Ranvier düğümleri"],
@@ -322,14 +321,13 @@ q(N,"Hareket bozuklukları","Ani başlayan, sol kol ve bacakta proksimal ağırl
  "Hemiballismus genellikle karşı taraf nucleus subthalamicus'un (çoğunlukla lakuner enfarkt ile) lezyonunda ortaya çıkar; subtalamik çekirdeğin globus pallidus internus üzerindeki uyarıcı etkisinin kaybı talamokortikal yolun disinhibisyonuna yol açar.",ADAMS+" – Bazal gangliyon hastalıkları; "+GUY)
 
 BF="Biyofizik"
-q(BF,"Mercekler – gözün optiği","Odak uzaklığı 25 cm olan ince yakınsak bir merceğin kırma gücü kaç diyoptridir?",
- "+4 D",["+0,25 D","+2,5 D","−4 D","+25 D"],
- "Kırma gücü (D) = 1 / odak uzaklığı (metre). 1 / 0,25 m = +4 D. Yakınsak mercekler pozitif, ıraksak mercekler negatif diyoptri değerine sahiptir.",GUY+" – Göz: I. Görmenin optiği")
-q(BF,"Ses biyofiziği","Bir sesin şiddeti (intensitesi) 100 kat artırılırsa ses şiddeti düzeyi kaç desibel artar?",
- "20 dB",["2 dB","10 dB","40 dB","100 dB"],
- "Ses şiddet düzeyi L = 10·log(I/I₀) dB'dir. Şiddetin 100 kat artması 10·log(100) = 20 dB artış demektir. Ses basıncı için 20·log formülü kullanılır.",GUY+" – İşitme duyusu (desibel birimi)")
-
+q(BF,"Gözün optiği","Gözün kırıcı özellikleriyle ilgili aşağıdaki ifadelerden hangisi/hangileri doğrudur?<br>I. Miyopide paralel ışınlar retinanın önünde odaklanır ve ıraksak (konkav) mercekle düzeltilir.<br>II. Hipermetropide paralel ışınlar retinanın arkasında odaklanır ve yakınsak (konveks) mercekle düzeltilir.<br>III. Gözün toplam kırma gücünün büyük kısmını kornea sağlar.<br>IV. Astigmatizma silindirik mercekle düzeltilir.",
+ "I, II, III ve IV",["Yalnız I ve II","Yalnız III","Yalnız I, II ve IV","Yalnız II ve III"],
+ "Tüm ifadeler doğrudur. Gözün yaklaşık 59 diyoptrilik toplam kırma gücünün yaklaşık üçte ikisi kornea ön yüzünden (hava-kornea ara yüzü) kaynaklanır; lens ise akomodasyonla değişebilen kırma gücü sağlar.",GUY+" – Göz: I. Görmenin optiği")
+q(BF,"İşitmenin biyofiziği","İşitmenin biyofiziği ile ilgili aşağıdaki ifadelerden hangisi/hangileri doğrudur?<br>I. Stereosilyaların en uzun silyaya doğru bükülmesi tüy hücresinde depolarizasyona neden olur.<br>II. Tüy hücresinin hiperpolarizasyonu afferent sinir lifinde impuls frekansını azaltır.<br>III. Baziler membranın tabanı yüksek frekanslı seslerle titreşir.<br>IV. İnsan kulağı en duyarlı olarak 20–50 Hz arasındaki sesleri algılar.",
+ "Yalnız I, II ve III",["Yalnız I ve II","Yalnız III ve IV","Yalnız IV","I, II, III ve IV"],
+ "I, II ve III doğrudur. İnsan kulağı yaklaşık 20–20.000 Hz arasını duyar ve en duyarlı olduğu aralık yaklaşık 500–5000 Hz'dir; 20–50 Hz gibi düşük frekanslarda işitme eşiği çok yüksektir.",GUY+" – İşitme duyusu")
 K="Kulak Burun Boğaz Hastalıkları"
-q(K,"İşitme kaybı – akort çatalı testleri","Sağ kulakta iletim tipi işitme kaybı olan bir hastada akort çatalı testlerinin beklenen sonucu aşağıdakilerden hangisidir?",
- "Rinne sağda negatif, Weber sağa lateralize",["Rinne sağda pozitif, Weber sola lateralize","Rinne iki tarafta negatif, Weber ortada","Rinne sağda negatif, Weber sola lateralize","Rinne sağda pozitif, Weber ortada"],
- "İletim tipi kayıpta etkilenen kulakta kemik yolu hava yolundan daha iyidir (Rinne negatif) ve Weber testinde ses hasta kulağa lateralize olur. Sensörinöral kayıpta ise Rinne pozitif kalır ve Weber sağlam kulağa lateralize olur.",CUMM+" – Klinik işitme değerlendirmesi")
+q(K,"Vertigo – nistagmus","Baş dönmesi olan bir hastada aşağıdaki nistagmus özelliklerinden hangisi periferik (vestibüler) bir patolojiyi düşündürür?",
+ "Nistagmusun bakışın sabitlenmesiyle (fiksasyonla) baskılanması",["Saf vertikal nistagmus olması","Bakış yönüne göre nistagmus yönünün değişmesi","Tekrarlayan muayenelerde nistagmusun yorulmaması","Nistagmusa diplopi ve dizartrinin eşlik etmesi"],
+ "Periferik nistagmus genellikle horizontal-rotatuar, tek yönlüdür, fiksasyonla baskılanır ve (BPPV'de) latent fazı olup tekrarlayan muayenelerle yorulur. Saf vertikal veya yön değiştiren nistagmus, yorulmama ve diplopi/dizartri gibi beyin sapı bulguları santral patolojiyi düşündürür.",CUMM+" – Vertigolu hastaya yaklaşım")

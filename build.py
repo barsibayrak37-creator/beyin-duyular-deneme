@@ -1,7 +1,8 @@
-import random, collections, html
-from sorular import Q
+import random, collections, html, sys, importlib
+Q=importlib.import_module(sys.argv[1]).Q
+OUT=sys.argv[2]; TITLE=sys.argv[3]
 L="ABCDE"
-rng=random.Random(2026)
+rng=random.Random(int(sys.argv[4]) if len(sys.argv)>4 else 2026)
 for i,x in enumerate(Q,1):
     opts=[x['correct']]+x['dis']
     while True:
@@ -37,7 +38,7 @@ td,th{border:1px solid #777;padding:3px 8px}
 .small{font-size:8.5pt;color:#333}
 """
 h=[f"<html><head><meta charset='utf-8'><style>{css}</style></head><body>"]
-h.append("""<div class='cover'><h1>BEYİN VE DUYULAR BLOK SONU – DENEME SINAVI</h1>
+h.append("""<div class='cover'><h1>"""+TITLE+"""</h1>
 <p>2. Sınıf · 100 soru · Önerilen süre: 130 dakika</p>
 <p class='small'>Konu ve anabilim dalı dağılımı 2022–2023, 2023–2024, 2024–2025 ve 2025–2026 Beyin ve Duyular blok sınavlarına göre hazırlanmıştır.<br>
 Sorular özgündür; açıklamalar Guyton & Hall, Gray's Anatomy, Netter, Sobotta, Snell, Junqueira, Langman/Moore, Harper/Lippincott, Katzung/Goodman & Gilman, Adams & Victor ve Cummings temel alınarak yazılmıştır.</p>
@@ -66,4 +67,4 @@ h.append("<div class='pb'><h2>Açıklamalı Çözümler ve Kaynaklar</h2>")
 for x in Q:
     h.append(f"<div class='ex'><b>{x['n']}. Cevap: {x['ans']}</b> <span class='small'>({x['dept']} – {x['topic']})</span><br>{html.escape(x['expl'])}<br><span class='src'>Kaynak: {html.escape(x['src'])}</span></div>")
 h.append("</div></body></html>")
-open("deneme.html","w").write("\n".join(h))
+open(OUT,"w").write("\n".join(h))
