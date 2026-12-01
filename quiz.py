@@ -1,10 +1,41 @@
-import json, random
-from sorular import Q
-L="ABCDE"; rng=random.Random(2026)
-data=[]
-for i,x in enumerate(Q,1):
-    opts=[x['correct']]+x['dis']; rng.shuffle(opts)
-    data.append(dict(n=i,d=x['dept'],t=x['topic'],s=x['stem'],o=opts,a=opts.index(x['correct']),e=x['expl'],r=x['src']))
-tpl=open("quiz_template.html").read()
-open("Beyin_ve_Duyular_Deneme_Sinavi.html","w").write(tpl.replace("__DATA__",json.dumps(data,ensure_ascii=False)))
-print("".join(L[d['a']] for d in data[:20]))
+import json, random, importlib, html
+L="ABCDE"
+def build(mod, out, title, key, minutes):
+    Q=importlib.import_module(mod).Q; rng=random.Random(2026); data=[]
+    for i,x in enumerate(Q,1):
+        opts=[x['correct']]+x['dis']; rng.shuffle(opts)
+        data.append(dict(n=i,d=x['dept'],t=x['topic'],s=x['stem'],o=opts,a=opts.index(x['correct']),e=x['expl'],r=x['src']))
+    t=open("quiz_template.html").read().replace("__DATA__",json.dumps(data,ensure_ascii=False)).replace("__TITLE__",title).replace("__KEY__",key).replace("__MIN__",str(minutes))
+    open(out,"w").write(t); return data
+d1=build("sorular","site/beyin-duyular.html","Beyin ve Duyular Deneme Sınavı","bd_deneme_v1",130)
+d2=build("farma_sinav","site/farmakoloji.html","Farmakoloji Deneme Sınavı","farma_deneme_v1",45)
+import collections; print(collections.Counter(L[x['a']] for x in d2))
+# çözümler + konu anlatımı
+from farma_data import COZ, KONU, KATZ, GG, LIP
+css="""body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:#f3f4f6;color:#1f2937;line-height:1.55}
+header{background:#1e3a5f;color:#fff;padding:12px 16px}header a{color:#fde68a;text-decoration:none}
+main{max-width:900px;margin:16px auto;padding:0 12px}h2{color:#1e3a5f;border-bottom:2px solid #1e3a5f;padding-bottom:4px;margin-top:28px}
+.c{background:#fff;border-radius:10px;padding:12px 16px;margin-bottom:10px;box-shadow:0 1px 3px #0002}
+.ans{display:inline-block;background:#dcfce7;color:#166534;font-weight:700;padding:2px 8px;border-radius:5px;margin:4px 0}
+nav a{display:inline-block;margin:4px 6px 4px 0;padding:6px 10px;background:#fff;border-radius:6px;text-decoration:none;color:#1e3a5f;box-shadow:0 1px 2px #0002}
+.cta{display:inline-block;background:#f59e0b;color:#111;font-weight:700;padding:10px 16px;border-radius:8px;text-decoration:none;margin-top:10px}
+li{margin-bottom:6px}.src{color:#555;font-size:14px;font-style:italic}"""
+h=[f"<!DOCTYPE html><html lang='tr'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Farmakoloji – Çözümler ve Konu Anlatımı</title><style>{css}</style></head><body>",
+"<header><a href='index.html'>← Ana sayfa</a> · <b>Farmakoloji – Soru Çözümleri ve Konu Anlatımı</b></header><main>",
+"<nav><a href='#cozum'>Soru çözümleri (24)</a>"+"".join(f"<a href='#k{i}'>{html.escape(k[0])}</a>" for i,k in enumerate(KONU))+"<a href='farmakoloji.html'>Farmakoloji denemesine geç →</a></nav>",
+"<h2 id='cozum'>Geçmiş Sınav Sorularının Çözümleri</h2><p class='src'>Soru numaraları gönderdiğiniz metindeki numaralardır. 'Resmi anahtar' notu olan sorularda cevap fakültenin cevap anahtarına göre verilmiş, tartışmalı noktalar açıklamada belirtilmiştir.</p>"]
+for no,ozet,cev,ac in COZ:
+    h.append(f"<div class='c'><b>Soru {no}.</b> {html.escape(ozet)}<br><span class='ans'>Cevap: {html.escape(cev)}</span><br>{html.escape(ac)}</div>")
+for i,(bas,mad) in enumerate(KONU):
+    h.append(f"<h2 id='k{i}'>{html.escape(bas)}</h2><div class='c'><ul>"+"".join(f"<li>{html.escape(m)}</li>" for m in mad)+"</ul></div>")
+h.append(f"<p class='src'>Kaynaklar: {KATZ}; {GG}; {LIP}.</p><a class='cta' href='farmakoloji.html'>Farmakoloji deneme sınavını başlat →</a></main></body></html>")
+open("site/farmakoloji-cozumler.html","w").write("\n".join(h))
+idx=f"""<!DOCTYPE html><html lang='tr'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Beyin ve Duyular – Deneme Sınavları</title><style>{css}
+.grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}}.card{{background:#fff;border-radius:12px;padding:18px;box-shadow:0 1px 4px #0002;text-decoration:none;color:inherit;display:block}}.card:hover{{box-shadow:0 3px 10px #0003}}.card h3{{margin:0 0 6px;color:#1e3a5f}}</style></head><body>
+<header><b>Beyin ve Duyular Bloğu – Deneme Sınavları</b></header><main><div class='grid'>
+<a class='card' href='beyin-duyular.html'><h3>Beyin ve Duyular Deneme Sınavı</h3>100 soru · 130 dk<br>Anatomi, fizyoloji, biyokimya, histoloji-embriyoloji, farmakoloji, nöroloji, biyofizik, KBB</a>
+<a class='card' href='farmakoloji.html'><h3>Farmakoloji Deneme Sınavı</h3>32 soru · 45 dk<br>İlaçların beyne geçişi, lokal ve genel anestezikler, kolinerjik ve adrenerjik ilaçlar</a>
+<a class='card' href='farmakoloji-cozumler.html'><h3>Farmakoloji Soru Çözümleri ve Konu Anlatımı</h3>Geçmiş sınavlardan 24 sorunun çözümü ve 6 konu özeti</a>
+<a class='card' href='Beyin_ve_Duyular_Deneme_Sinavi.pdf'><h3>Beyin ve Duyular Denemesi (PDF)</h3>Yazdırılabilir sürüm, cevap anahtarı ve açıklamalar</a>
+</div></main></body></html>"""
+open("site/index.html","w").write(idx)

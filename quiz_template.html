@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Beyin ve Duyular – Deneme Sınavı</title>
+<title>__TITLE__</title>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#f3f4f6;color:#1f2937;line-height:1.45}
 header{position:sticky;top:0;z-index:5;background:#1e3a5f;color:#fff;padding:10px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;box-shadow:0 2px 6px #0003}
@@ -26,16 +26,16 @@ table{border-collapse:collapse;width:100%;font-size:14px}td,th{border:1px solid 
 .hide{display:none}.legend{font-size:12px;color:#555;margin:8px 0}
 @media(max-width:820px){aside{display:none}.wrap{display:block}}
 </style></head><body>
-<header><h1>Beyin ve Duyular Blok Sonu – Deneme Sınavı</h1>
-<span id="prog"></span><span id="timer">130:00</span>
+<header><h1><a href="index.html" style="color:#fde68a;text-decoration:none">← Ana sayfa</a> · __TITLE__</h1>
+<span id="prog"></span><span id="timer"></span>
 <span><button class="primary" id="finish">Sınavı Bitir</button> <button class="danger" id="reset">Sıfırla</button></span></header>
 <div class="wrap"><main>
 <div id="result"></div>
 <div id="qs"></div></main>
 <aside><div class="panel"><b>Soru Haritası</b><div class="legend">Mavi: cevaplandı · Turuncu çerçeve: işaretli<br>Bitirince: yeşil doğru, kırmızı yanlış, gri boş</div><div class="grid" id="grid"></div></div></aside></div>
 <script>
-const D=__DATA__;const L="ABCDE";const KEY="bd_deneme_v1";
-let st=JSON.parse(localStorage.getItem(KEY)||"null")||{ans:{},flag:{},left:130*60,done:false};
+const D=__DATA__;const L="ABCDE";const KEY="__KEY__";const MIN=__MIN__;const N=D.length;
+let st=JSON.parse(localStorage.getItem(KEY)||"null")||{ans:{},flag:{},left:MIN*60,done:false};
 const save=()=>localStorage.setItem(KEY,JSON.stringify(st));
 const qs=document.getElementById("qs"),grid=document.getElementById("grid");let cur="";
 D.forEach(q=>{if(q.d!==cur){cur=q.d;const h=document.createElement("div");h.className="dept";h.textContent=cur;qs.appendChild(h);}
@@ -49,7 +49,7 @@ function paint(){let c=0;D.forEach(q=>{const el=document.getElementById("q"+q.n)
   o.classList.toggle("right",st.done&&i===q.a);o.classList.toggle("wrong",st.done&&v===i&&i!==q.a);});
  el.querySelector(".flagb").classList.toggle("on",!!st.flag[q.n]);g.className="";if(st.flag[q.n])g.classList.add("flag");
  if(v!==undefined)c++;if(st.done)g.classList.add(v===undefined?"emp":v===q.a?"ok":"no");else if(v!==undefined)g.classList.add("ans");});
- document.getElementById("prog").textContent=`Cevaplanan: ${c}/100`;document.body.classList.toggle("done",st.done);qs.classList.toggle("done",st.done);
+ document.getElementById("prog").textContent=`Cevaplanan: ${c}/${N}`;document.body.classList.toggle("done",st.done);qs.classList.toggle("done",st.done);
  document.getElementById("finish").style.display=st.done?"none":"";if(st.done)showResult();}
 qs.addEventListener("change",e=>{if(e.target.type==="radio"&&!st.done){st.ans[e.target.name.slice(1)]=+e.target.value;save();paint();}});
 qs.addEventListener("click",e=>{const f=e.target.dataset.f;if(f){st.flag[f]=!st.flag[f];save();paint();}
@@ -58,12 +58,12 @@ function fmt(s){return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60)
 const T=setInterval(()=>{if(st.done)return;st.left=Math.max(0,st.left-1);document.getElementById("timer").textContent=fmt(st.left);if(st.left%5===0)save();if(st.left===0){alert("Süre doldu!");finish();}},1000);
 document.getElementById("timer").textContent=fmt(st.left);
 function finish(){st.done=true;save();paint();window.scrollTo(0,0);}
-document.getElementById("finish").onclick=()=>{const c=Object.keys(st.ans).length;if(confirm(`${c}/100 soru cevaplandı. Sınavı bitirmek istiyor musunuz?`))finish();};
+document.getElementById("finish").onclick=()=>{const c=Object.keys(st.ans).length;if(confirm(`${c}/${N} soru cevaplandı. Sınavı bitirmek istiyor musunuz?`))finish();};
 document.getElementById("reset").onclick=()=>{if(confirm("Tüm cevaplar silinecek ve süre sıfırlanacak. Emin misiniz?")){localStorage.removeItem(KEY);location.reload();}};
 function showResult(){const by={};let t=[0,0,0];D.forEach(q=>{by[q.d]=by[q.d]||[0,0,0,0];const v=st.ans[q.n];const k=v===undefined?2:v===q.a?0:1;by[q.d][k]++;by[q.d][3]++;t[k]++;});
- const used=130*60-st.left;let rows=Object.entries(by).map(([d,x])=>`<tr><td>${d}</td><td>${x[3]}</td><td>${x[0]}</td><td>${x[1]}</td><td>${x[2]}</td><td>%${Math.round(100*x[0]/x[3])}</td></tr>`).join("");
+ const used=MIN*60-st.left;let rows=Object.entries(by).map(([d,x])=>`<tr><td>${d}</td><td>${x[3]}</td><td>${x[0]}</td><td>${x[1]}</td><td>${x[2]}</td><td>%${Math.round(100*x[0]/x[3])}</td></tr>`).join("");
  const r=document.getElementById("result");r.style.display="block";
- r.innerHTML=`<div class="big">${t[0]} / 100 doğru</div><div>Yanlış: ${t[1]} · Boş: ${t[2]} · Net (4 yanlış 1 doğruyu götürür): ${(t[0]-t[1]/4).toFixed(2)} · Kullanılan süre: ${fmt(used)}</div>
+ r.innerHTML=`<div class="big">${t[0]} / ${N} doğru</div><div>Yanlış: ${t[1]} · Boş: ${t[2]} · Net (4 yanlış 1 doğruyu götürür): ${(t[0]-t[1]/4).toFixed(2)} · Kullanılan süre: ${fmt(used)}</div>
  <table style="margin-top:10px"><tr><th>Anabilim Dalı</th><th>Soru</th><th>Doğru</th><th>Yanlış</th><th>Boş</th><th>Başarı</th></tr>${rows}</table>
  <div class="filters"><button class="sec" data-v="all">Tümünü göster</button><button class="sec" data-v="no">Yalnız yanlışlar</button><button class="sec" data-v="emp">Yalnız boşlar</button><button class="sec" data-v="fl">İşaretlediklerim</button></div>`;
  r.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{const v=b.dataset.v;D.forEach(q=>{const a=st.ans[q.n];let s=v==="all"||(v==="no"&&a!==undefined&&a!==q.a)||(v==="emp"&&a===undefined)||(v==="fl"&&st.flag[q.n]);document.getElementById("q"+q.n).classList.toggle("hide",!s);});document.querySelectorAll(".dept").forEach(h=>h.classList.toggle("hide",v!=="all"));});}
