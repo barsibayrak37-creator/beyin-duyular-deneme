@@ -2,3 +2,4 @@ p*.png
 s*.png
 src/
 __pycache__/
+*.png
