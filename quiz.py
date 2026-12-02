@@ -9,6 +9,8 @@ def build(mod, out, title, key, minutes, seed=2026):
     open(out,"w").write(t); return data
 d1=build("sorular","site/beyin-duyular.html","Beyin ve Duyular Deneme Sınavı 1","bd_deneme_v2",130)
 d3=build("sorular2","site/beyin-duyular-2.html","Beyin ve Duyular Deneme Sınavı 2","bd_deneme2_v1",130,seed=777)
+build("sorular3","site/beyin-duyular-3.html","Beyin ve Duyular Deneme Sınavı 3","bd_deneme3_v1",130,seed=31)
+build("sorular4","site/beyin-duyular-4.html","Beyin ve Duyular Deneme Sınavı 4","bd_deneme4_v1",130,seed=4242)
 d2=build("farma_sinav","site/farmakoloji.html","Farmakoloji Deneme Sınavı","farma_deneme_v1",45)
 import collections; print(collections.Counter(L[x['a']] for x in d3)); print(''.join(L[x['a']] for x in d1[:20])); print(''.join(L[x['a']] for x in d3[:20]))
 # çözümler + konu anlatımı
@@ -36,9 +38,13 @@ idx=f"""<!DOCTYPE html><html lang='tr'><head><meta charset='utf-8'><meta name='v
 <header><b>Beyin ve Duyular Bloğu – Deneme Sınavları</b></header><main><div class='grid'>
 <a class='card' href='beyin-duyular.html'><h3>Beyin ve Duyular Deneme Sınavı 1</h3>100 soru · 130 dk<br>Anatomi, fizyoloji, biyokimya, histoloji-embriyoloji, farmakoloji, nöroloji, biyofizik, KBB</a>
 <a class='card' href='beyin-duyular-2.html'><h3>Beyin ve Duyular Deneme Sınavı 2</h3>100 soru · 130 dk<br>Aynı anabilim dalı dağılımında yeni sorular</a>
+<a class='card' href='beyin-duyular-3.html'><h3>Beyin ve Duyular Deneme Sınavı 3</h3>100 soru · 130 dk<br>Aynı anabilim dalı dağılımında yeni sorular</a>
+<a class='card' href='beyin-duyular-4.html'><h3>Beyin ve Duyular Deneme Sınavı 4</h3>100 soru · 130 dk<br>Aynı anabilim dalı dağılımında yeni sorular</a>
 <a class='card' href='farmakoloji.html'><h3>Farmakoloji Deneme Sınavı</h3>32 soru · 45 dk<br>İlaçların beyne geçişi, lokal ve genel anestezikler, kolinerjik ve adrenerjik ilaçlar</a>
 <a class='card' href='farmakoloji-cozumler.html'><h3>Farmakoloji Soru Çözümleri ve Konu Anlatımı</h3>Geçmiş sınavlardan 24 sorunun çözümü ve 6 konu özeti</a>
 <a class='card' href='Beyin_ve_Duyular_Deneme_Sinavi_1.pdf'><h3>Deneme Sınavı 1 (PDF)</h3>Yazdırılabilir sürüm, cevap anahtarı ve açıklamalar</a>
 <a class='card' href='Beyin_ve_Duyular_Deneme_Sinavi_2.pdf'><h3>Deneme Sınavı 2 (PDF)</h3>Yazdırılabilir sürüm, cevap anahtarı ve açıklamalar</a>
+<a class='card' href='Beyin_ve_Duyular_Deneme_Sinavi_3.pdf'><h3>Deneme Sınavı 3 (PDF)</h3>Yazdırılabilir sürüm, cevap anahtarı ve açıklamalar</a>
+<a class='card' href='Beyin_ve_Duyular_Deneme_Sinavi_4.pdf'><h3>Deneme Sınavı 4 (PDF)</h3>Yazdırılabilir sürüm, cevap anahtarı ve açıklamalar</a>
 </div></main></body></html>"""
 open("site/index.html","w").write(idx)
