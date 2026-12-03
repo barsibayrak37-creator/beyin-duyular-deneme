@@ -9,7 +9,9 @@
 | `index.html` | Ana sayfa |
 | `beyin-duyular.html` | Deneme Sınavı 1 – 100 soru, 130 dk, işaretlenebilir |
 | `beyin-duyular-2.html` | Deneme Sınavı 2 – 100 soru, 130 dk, işaretlenebilir |
-| `beyin-duyular-3.html`, `beyin-duyular-4.html` | Deneme Sınavı 3 ve 4 – 100 soru, 130 dk |
+| `beyin-duyular-3.html`, `beyin-duyular-4.html`, `beyin-duyular-5.html` | Deneme Sınavı 3, 4 ve 5 – 100 soru, 130 dk |
+| `fizyoloji-mini.html`, `farmakoloji-mini.html`, `biyokimya-mini.html` | Mini denemeler – 20 soru, 30 dk |
+| `fizyoloji-notlar.html`, `farmakoloji-notlar.html`, `biyokimya-notlar.html` | Kısa konu notları |
 | `farmakoloji.html` | Farmakoloji denemesi – 32 soru, 45 dk |
 | `farmakoloji-cozumler.html` | Geçmiş farmakoloji sorularının çözümleri ve konu anlatımı |
 | `Beyin_ve_Duyular_Deneme_Sinavi_1.pdf`, `_2.pdf`, `_3.pdf`, `_4.pdf` | Yazdırılabilir sürümler (cevap anahtarı + açıklamalar) |
@@ -24,7 +26,7 @@ python3 -m http.server 8080 --directory site
 
 ## Soruları düzenleme ve yeniden oluşturma
 
-Sorular `sorular.py` (Deneme 1), `sorular2.py` (Deneme 2), `farma_sinav.py` (farmakoloji denemesi) ve `farma_data.py` (çözümler, konu anlatımı) dosyalarındadır.
+Sorular `sorular.py` (Deneme 1), `sorular2.py`…`sorular5.py` (Deneme 2–5), `fizyo_mini.py`, `farma_mini.py`, `biyo_mini.py` (mini denemeler), `notlar.py` (kısa notlar), `farma_sinav.py` (farmakoloji denemesi) ve `farma_data.py` (çözümler, konu anlatımı) dosyalarındadır.
 
 ```bash
 python3 quiz.py                                   # HTML sayfaları
