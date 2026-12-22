@@ -13,8 +13,9 @@ main{flex:1;min-width:0}aside{width:260px;flex-shrink:0}
 .grid a.ans{background:#3b82f6;color:#fff}.grid a.ok{background:#16a34a;color:#fff}.grid a.no{background:#dc2626;color:#fff}.grid a.emp{background:#9ca3af;color:#fff}.grid a.flag{outline:2px solid #f59e0b}
 .dept{margin:22px 0 8px;padding:6px 10px;background:#1e3a5f;color:#fff;border-radius:6px;font-weight:700}
 .q{background:#fff;border-radius:10px;padding:14px 16px;margin-bottom:12px;box-shadow:0 1px 3px #0002;scroll-margin-top:80px}
-.qh{display:flex;justify-content:space-between;gap:8px}.qn{font-weight:700;margin-right:4px}.flagb{background:none;font-size:12px;color:#92400e;padding:2px 6px;border:1px solid #f59e0b}
+.qh{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}.qn{font-weight:700;margin-right:4px}.flagb{background:none;font-size:12px;color:#92400e;padding:2px 6px;border:1px solid #f59e0b;flex-shrink:0}
 .flagb.on{background:#fde68a}
+.qimgs{margin-top:8px;display:flex;flex-wrap:wrap;gap:8px}.qimgs img{max-width:100%;max-height:380px;border:1px solid #e5e7eb;border-radius:6px;background:#fff}
 .opts{margin-top:8px}.opt{display:flex;gap:8px;align-items:flex-start;padding:7px 10px;border:1px solid #e5e7eb;border-radius:7px;margin-top:5px;cursor:pointer}
 .opt:hover{background:#f9fafb}.opt input{margin-top:3px}.opt.sel{border-color:#3b82f6;background:#eff6ff}
 .opt.right{border-color:#16a34a;background:#dcfce7}.opt.wrong{border-color:#dc2626;background:#fee2e2}
@@ -38,9 +39,10 @@ const D=[{"n": 1, "d": "Anatomi", "t": "Kafa topografik – foramenler", "s": "N
 let st=JSON.parse(localStorage.getItem(KEY)||"null")||{ans:{},flag:{},left:MIN*60,done:false};
 const save=()=>localStorage.setItem(KEY,JSON.stringify(st));
 const qs=document.getElementById("qs"),grid=document.getElementById("grid");let cur="";
-D.forEach(q=>{if(q.d!==cur){cur=q.d;const h=document.createElement("div");h.className="dept";h.textContent=cur;qs.appendChild(h);}
+D.forEach(q=>{const grp=q.g||q.d;if(grp!==cur){cur=grp;const h=document.createElement("div");h.className="dept";h.textContent=cur;qs.appendChild(h);}
  const el=document.createElement("div");el.className="q";el.id="q"+q.n;el.dataset.n=q.n;
- el.innerHTML=`<div class="qh"><div><span class="qn">${q.n}.</span>${q.s}</div><button class="flagb" data-f="${q.n}">İşaretle</button></div>
+ const imgs=q.imgs&&q.imgs.length?`<div class="qimgs">${q.imgs.map(u=>`<img src="${u}" alt="Soru ${q.n} şekil" loading="lazy">`).join("")}</div>`:"";
+ el.innerHTML=`<div class="qh"><div><span class="qn">${q.n}.</span>${q.s}</div><button class="flagb" data-f="${q.n}">İşaretle</button></div>${imgs}
  <div class="opts">${q.o.map((t,i)=>`<label class="opt" data-i="${i}"><input type="radio" name="r${q.n}" value="${i}"><span><b>${L[i]})</b> ${t}</span></label>`).join("")}</div>
  <div class="ex"><b>Doğru cevap: ${L[q.a]}</b> <span class="tag">(${q.d} – ${q.t})</span><br>${q.e}<div class="src">Kaynak: ${q.r}</div></div>`;
  qs.appendChild(el);const a=document.createElement("a");a.href="#q"+q.n;a.textContent=q.n;a.id="g"+q.n;grid.appendChild(a);});

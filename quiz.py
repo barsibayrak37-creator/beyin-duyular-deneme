@@ -46,9 +46,22 @@ for sayfa,bas,mini,kay,konular in NOTLAR:
         h.append(f"<h2 id='k{i}'>{html.escape(k)}</h2><div class='c'><ul>"+"".join(f"<li>{html.escape(m)}</li>" for m in mad)+"</ul></div>")
     h.append(f"<p class='src'>Kaynaklar: {html.escape(kay)}.</p><a class='cta' href='{mini}'>Mini denemeyi başlat →</a></main></body></html>")
     open("site/"+sayfa,"w").write("\n".join(h))
-idx=f"""<!DOCTYPE html><html lang='tr'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Beyin ve Duyular – Deneme Sınavları</title><style>{css}
-.grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}}.card{{background:#fff;border-radius:12px;padding:18px;box-shadow:0 1px 4px #0002;text-decoration:none;color:inherit;display:block}}.card:hover{{box-shadow:0 3px 10px #0003}}.card h3{{margin:0 0 6px;color:#1e3a5f}}</style></head><body>
-<header><b>Beyin ve Duyular Bloğu – Deneme Sınavları</b></header><main><div class='grid'>
+from etik_build import build_etik
+build_etik()
+idx=f"""<!DOCTYPE html><html lang='tr'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Tıp Blok Çalışma – Deneme Sınavları ve Notlar</title><style>{css}
+.grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}}.card{{background:#fff;border-radius:12px;padding:18px;box-shadow:0 1px 4px #0002;text-decoration:none;color:inherit;display:block}}.card:hover{{box-shadow:0 3px 10px #0003}}.card h3{{margin:0 0 6px;color:#1e3a5f}}h2:first-child{{margin-top:8px}}</style></head><body>
+<header><b>OMÜ Tıp – Blok Sınavları ve Konu Notları</b></header><main>
+<h2>Etik ve Tıbbi Araştırma Teknikleri Bloğu</h2>
+<div class='grid'>
+<a class='card' href='etik-2025-2026.html'><h3>Etik 2025–2026 Blok Sonu</h3>80 soru · 100 dk<br>Çıkmış sorular, grafik/tablolar, resmi cevap anahtarı ve kaynaklı açıklamalar</a>
+<a class='card' href='etik-2024-2025.html'><h3>Etik 2024–2025 Blok Sonu</h3>80 soru · 100 dk<br>Çıkmış sorular, grafik/tablolar, resmi cevap anahtarı ve kaynaklı açıklamalar</a>
+<a class='card' href='etik-2023-2024.html'><h3>Etik 2023–2024 Blok Sonu</h3>80 soru · 100 dk<br>Çıkmış sorular, grafik/tablolar, resmi cevap anahtarı ve kaynaklı açıklamalar</a>
+<a class='card' href='etik-2022-2023.html'><h3>Etik 2022–2023 Blok Sonu</h3>80 soru · 100 dk<br>Çıkmış sorular, grafik/tablolar, resmi cevap anahtarı ve kaynaklı açıklamalar</a>
+<a class='card' href='etik-finaller.html'><h3>Etik Final Çıkmışları (2022–2025)</h3>36 soru · 45 dk<br>Son 3 yılın final çıkmışları, şekiller ve açıklamalı çözümler</a>
+<a class='card' href='etik-notlar.html'><h3>Etik – Konu Anlatım Notları (37 Konu)</h3>Biyoistatistik, epidemiyoloji, bilimsel araştırma, tıp ve laboratuvar etiği özetleri + çıkmış dağılımı</a>
+</div>
+<h2>Beyin ve Duyular Bloğu</h2>
+<div class='grid'>
 <a class='card' href='beyin-duyular.html'><h3>Beyin ve Duyular Deneme Sınavı 1</h3>100 soru · 130 dk<br>Anatomi, fizyoloji, biyokimya, histoloji-embriyoloji, farmakoloji, nöroloji, biyofizik, KBB</a>
 <a class='card' href='beyin-duyular-2.html'><h3>Beyin ve Duyular Deneme Sınavı 2</h3>100 soru · 130 dk<br>Aynı anabilim dalı dağılımında yeni sorular</a>
 <a class='card' href='beyin-duyular-3.html'><h3>Beyin ve Duyular Deneme Sınavı 3</h3>100 soru · 130 dk<br>Aynı anabilim dalı dağılımında yeni sorular</a>

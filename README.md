@@ -7,6 +7,9 @@
 | Sayfa | Açıklama |
 |---|---|
 | `index.html` | Ana sayfa |
+| `etik-2025-2026.html`, `etik-2024-2025.html`, `etik-2023-2024.html`, `etik-2022-2023.html` | Etik Blok Sonu çıkmışları – 80 soru, 100 dk |
+| `etik-finaller.html` | Etik Final çıkmışları (2022–2025) – 36 soru, 45 dk |
+| `etik-notlar.html` | Etik ve Tıbbi Araştırma Teknikleri konu anlatım notları (37 konu) ve çıkmış dağılımı |
 | `beyin-duyular.html` | Deneme Sınavı 1 – 100 soru, 130 dk, işaretlenebilir |
 | `beyin-duyular-2.html` | Deneme Sınavı 2 – 100 soru, 130 dk, işaretlenebilir |
 | `beyin-duyular-3.html`, `beyin-duyular-4.html`, `beyin-duyular-5.html` | Deneme Sınavı 3, 4 ve 5 – 100 soru, 130 dk |
