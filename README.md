@@ -7,6 +7,7 @@
 | Sayfa | Açıklama |
 |---|---|
 | `index.html` | Ana sayfa |
+| `etik-deneme-1.html`, `etik-deneme-2.html`, `etik-deneme-3.html` | Etik özgün deneme sınavları – 80 soru, 100 dk |
 | `etik-2025-2026.html`, `etik-2024-2025.html`, `etik-2023-2024.html`, `etik-2022-2023.html` | Etik Blok Sonu çıkmışları – 80 soru, 100 dk |
 | `etik-finaller.html` | Etik Final çıkmışları (2022–2025) – 36 soru, 45 dk |
 | `etik-notlar.html` | Etik ve Tıbbi Araştırma Teknikleri konu anlatım notları (37 konu) ve çıkmış dağılımı |

@@ -48,11 +48,18 @@ for sayfa,bas,mini,kay,konular in NOTLAR:
     open("site/"+sayfa,"w").write("\n".join(h))
 from etik_build import build_etik
 build_etik()
+ed1=build("etik_deneme1","site/etik-deneme-1.html","Etik ve Tıbbi Araştırma Deneme Sınavı 1","etik_deneme1_v1",100,seed=101)
+ed2=build("etik_deneme2","site/etik-deneme-2.html","Etik ve Tıbbi Araştırma Deneme Sınavı 2","etik_deneme2_v1",100,seed=202)
+ed3=build("etik_deneme3","site/etik-deneme-3.html","Etik ve Tıbbi Araştırma Deneme Sınavı 3","etik_deneme3_v1",100,seed=303)
+print("Etik Deneme 1-3 answer balance:", [dict(collections.Counter(L[x['a']] for x in d)) for d in (ed1,ed2,ed3)])
 idx=f"""<!DOCTYPE html><html lang='tr'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Tıp Blok Çalışma – Deneme Sınavları ve Notlar</title><style>{css}
 .grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}}.card{{background:#fff;border-radius:12px;padding:18px;box-shadow:0 1px 4px #0002;text-decoration:none;color:inherit;display:block}}.card:hover{{box-shadow:0 3px 10px #0003}}.card h3{{margin:0 0 6px;color:#1e3a5f}}h2:first-child{{margin-top:8px}}</style></head><body>
 <header><b>OMÜ Tıp – Blok Sınavları ve Konu Notları</b></header><main>
 <h2>Etik ve Tıbbi Araştırma Teknikleri Bloğu</h2>
 <div class='grid'>
+<a class='card' href='etik-deneme-1.html'><h3>Etik Deneme Sınavı 1 (Özgün)</h3>80 soru · 100 dk<br>Biyoistatistik (35), Epidemiyoloji (13), Araştırma/Yazım (14), Tıp &amp; Lab Etiği (18)</a>
+<a class='card' href='etik-deneme-2.html'><h3>Etik Deneme Sınavı 2 (Özgün)</h3>80 soru · 100 dk<br>Aynı blok dağılımında ve seviyede yeni özgün sorular</a>
+<a class='card' href='etik-deneme-3.html'><h3>Etik Deneme Sınavı 3 (Özgün)</h3>80 soru · 100 dk<br>Aynı blok dağılımında ve seviyede yeni özgün sorular</a>
 <a class='card' href='etik-2025-2026.html'><h3>Etik 2025–2026 Blok Sonu</h3>80 soru · 100 dk<br>Çıkmış sorular, grafik/tablolar, resmi cevap anahtarı ve kaynaklı açıklamalar</a>
 <a class='card' href='etik-2024-2025.html'><h3>Etik 2024–2025 Blok Sonu</h3>80 soru · 100 dk<br>Çıkmış sorular, grafik/tablolar, resmi cevap anahtarı ve kaynaklı açıklamalar</a>
 <a class='card' href='etik-2023-2024.html'><h3>Etik 2023–2024 Blok Sonu</h3>80 soru · 100 dk<br>Çıkmış sorular, grafik/tablolar, resmi cevap anahtarı ve kaynaklı açıklamalar</a>
